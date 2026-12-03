@@ -105,35 +105,14 @@ function D() {
 	return Array.isArray(e) ? e.filter((e) => typeof e == "string") : [];
 }
 function O() {
-	let { Button: e, tokens: t } = w.ui, n = w.library.useOpenSource(), r = w.catalog.useActivePhoto(), [i, a] = C.useState(() => new Set(D())), o = r?.sourceKey, s = n?.id === "immich-web-folders.immich" && r ? S(r.filename) : null;
-	return !s || o === void 0 || i.has(o) ? null : /* @__PURE__ */ C.createElement("div", { style: {
-		position: "absolute",
-		top: 12,
-		left: "50%",
-		transform: "translateX(-50%)",
-		maxWidth: 440,
-		display: "flex",
-		alignItems: "flex-start",
-		gap: 10,
-		padding: "8px 10px",
-		borderRadius: 6,
-		background: t.surface2,
-		border: `1px solid ${t.border}`,
-		color: t.textPrimary,
-		fontSize: 12,
-		lineHeight: 1.45,
-		boxShadow: "0 4px 16px rgba(0, 0, 0, 0.35)",
-		pointerEvents: "auto"
-	} }, /* @__PURE__ */ C.createElement("p", {
-		role: "status",
-		style: { margin: 0 }
-	}, "You're editing Immich's rendering of ", s.original, ", not the original file: Safelight can't open", " ", s.format, " files yet. Edits and exports start from this JPEG."), /* @__PURE__ */ C.createElement(e, {
-		size: "sm",
-		onClick: () => {
-			let e = [...D().filter((e) => e !== o), o].slice(-2e3);
-			w.settings.set(E, e), a(new Set(e));
+	let { CanvasNotice: e } = w.components, t = w.library.useOpenSource(), n = w.catalog.useActivePhoto(), [r, i] = C.useState(() => new Set(D())), a = n?.sourceKey, o = t?.id === "immich-web-folders.immich" && n ? S(n.filename) : null;
+	return !o || a === void 0 || r.has(a) ? null : /* @__PURE__ */ C.createElement(e, { actions: [{
+		label: "Got it",
+		run: () => {
+			let e = [...D().filter((e) => e !== a), a].slice(-2e3);
+			w.settings.set(E, e), i(new Set(e));
 		}
-	}, "Got it"));
+	}] }, "You're editing Immich's rendering of ", o.original, ", not the original file: Safelight can't open", " ", o.format, " files yet. Edits and exports start from this JPEG.");
 }
 //#endregion
 //#region src/immich.ts
@@ -363,7 +342,7 @@ function ee({ count: e, bytes: t }) {
 	return e === 0 ? "No originals are downloaded yet." : `${$(e)} ${e === 1 ? "takes" : "take"} ${_(t)} on this computer.`;
 }
 function te() {
-	let { Field: e } = w.preferences.fields, { Button: n, Select: r, Stack: i, tokens: a } = w.ui, [o, s] = C.useState(() => h(w.settings)), [c, l] = C.useState(null), [u, d] = C.useState(null), [f, g] = C.useState(!1), v = C.useCallback(async () => {
+	let { Field: e } = w.preferences.fields, { Button: n, Select: r, Stack: i, Text: a } = w.ui, [o, s] = C.useState(() => h(w.settings)), [c, l] = C.useState(null), [u, d] = C.useState(null), [f, g] = C.useState(!1), v = C.useCallback(async () => {
 		l(await w.library.keptOriginals(t).catch(() => null));
 	}, []);
 	C.useEffect(() => {
@@ -399,11 +378,7 @@ function te() {
 	} : {
 		value: String(e),
 		label: `${e} GB`
-	}), S = {
-		margin: 0,
-		fontSize: 11,
-		lineHeight: 1.45
-	};
+	});
 	return /* @__PURE__ */ C.createElement(i, { gap: 6 }, /* @__PURE__ */ C.createElement(e, {
 		label: "Downloaded originals",
 		hint: "The originals of photos you open or export are kept on this computer, up to this much space. Past it, the ones used longest ago are removed and download again when needed."
@@ -412,23 +387,17 @@ function te() {
 		value: o === null ? "none" : String(o),
 		options: x,
 		onChange: y
-	})), c && /* @__PURE__ */ C.createElement("p", { style: {
-		...S,
-		color: a.textSecondary
-	} }, ee(c)), /* @__PURE__ */ C.createElement("div", null, /* @__PURE__ */ C.createElement(n, {
+	})), c && /* @__PURE__ */ C.createElement(a, { tone: "secondary" }, ee(c)), /* @__PURE__ */ C.createElement("div", null, /* @__PURE__ */ C.createElement(n, {
 		variant: "ghost",
 		onClick: () => void b(),
 		disabled: f || !c || c.count === 0
-	}, "Clear downloaded originals")), u && /* @__PURE__ */ C.createElement("p", {
+	}, "Clear downloaded originals")), u && /* @__PURE__ */ C.createElement(a, {
 		role: "status",
-		style: {
-			...S,
-			color: a.textSecondary
-		}
+		tone: "secondary"
 	}, u));
 }
 function ne() {
-	let { Field: e } = w.preferences.fields, { Button: t, TextInput: n, Stack: r, Row: i, tokens: o } = w.ui, u = w.library.useOpenSource(), [d, f] = C.useState(() => a(w.settings)), [p, m] = C.useState(""), [h, g] = C.useState(null), [_, v] = C.useState({ kind: "idle" });
+	let { Field: e } = w.preferences.fields, { Button: t, TextInput: n, Stack: r, Row: i, Text: o } = w.ui, u = w.library.useOpenSource(), [d, f] = C.useState(() => a(w.settings)), [p, m] = C.useState(""), [h, g] = C.useState(null), [_, v] = C.useState({ kind: "idle" });
 	C.useEffect(() => {
 		let e = !0;
 		return s(w).then((t) => {
@@ -450,43 +419,48 @@ function ne() {
 			return;
 		}
 		let t = p.trim() || (h?.server === e ? h.apiKey : "");
-		if (!t) v({
-			kind: "error",
-			text: "Enter an API key. Create one in Immich under Account Settings ▸ API Keys."
-		});
-		else if (v({ kind: "busy" }), !await w.network.requestAccess(e)) v({
-			kind: "error",
-			text: `Safelight wasn't allowed to connect to ${new URL(e).origin}.`
-		});
-		else try {
-			let n = await B((e, t) => w.network.fetch(e, t), {
-				server: e,
-				apiKey: t
-			}).checkConnection(), r = {
-				server: e,
-				apiKey: t,
-				userId: n.userId,
-				userName: n.userName
-			};
-			try {
-				await c(w, r);
-			} catch {
-				v({
-					kind: "error",
-					text: "This computer has no keychain to keep the API key in, so Safelight can't connect."
-				});
-				return;
-			}
-			await X(w), g(r), f(e), m(""), v({
-				kind: "ok",
-				text: Q(n)
-			});
-		} catch (e) {
-			let t = e instanceof k ? e.message : "Something went wrong testing the connection.";
+		if (!t) {
 			v({
+				kind: "error",
+				text: "Enter an API key. Create one in Immich under Account Settings ▸ API Keys."
+			});
+			return;
+		}
+		if (v({ kind: "busy" }), !await w.network.requestAccess(e)) {
+			v({
+				kind: "error",
+				text: `Safelight wasn't allowed to connect to ${new URL(e).origin}.`
+			});
+			return;
+		}
+		let n = async (t) => {
+			h?.server !== e && await w.network.revokeAccess(e), v({
 				kind: "error",
 				text: t
 			});
+		};
+		try {
+			let r = await B((e, t) => w.network.fetch(e, t), {
+				server: e,
+				apiKey: t
+			}).checkConnection(), i = {
+				server: e,
+				apiKey: t,
+				userId: r.userId,
+				userName: r.userName
+			};
+			try {
+				await c(w, i);
+			} catch {
+				await n("This computer has no keychain to keep the API key in, so Safelight can't connect.");
+				return;
+			}
+			await X(w), g(i), f(e), m(""), v({
+				kind: "ok",
+				text: Q(r)
+			});
+		} catch (e) {
+			await n(e instanceof k ? e.message : "Something went wrong testing the connection.");
 		}
 	}, b = async () => {
 		let e = h;
@@ -494,14 +468,10 @@ function ne() {
 			kind: "ok",
 			text: "Disconnected. Ratings and edits you made in Safelight are kept for when you connect again."
 		});
-	}, x = {
-		margin: 0,
-		fontSize: 11,
-		lineHeight: 1.45
 	};
 	return /* @__PURE__ */ C.createElement(r, { gap: 8 }, /* @__PURE__ */ C.createElement(e, {
 		label: "Server address",
-		hint: "The address you open Immich at, such as http://192.168.1.20:2283."
+		hint: "The address you open Immich at, such as http://192.168.1.20:2283. Your albums open as folders; nothing on the server is changed."
 	}, /* @__PURE__ */ C.createElement(n, {
 		"aria-label": "Server address",
 		value: d,
@@ -525,27 +495,19 @@ function ne() {
 		variant: "ghost",
 		onClick: () => void b(),
 		disabled: _.kind === "busy"
-	}, "Disconnect")), _.kind === "ok" && /* @__PURE__ */ C.createElement("p", {
+	}, "Disconnect")), _.kind === "ok" && /* @__PURE__ */ C.createElement(o, {
 		role: "status",
-		style: {
-			...x,
-			color: o.textSecondary
-		}
-	}, _.text), _.kind === "error" && /* @__PURE__ */ C.createElement("p", {
+		tone: "secondary"
+	}, _.text), _.kind === "error" && /* @__PURE__ */ C.createElement(o, {
 		role: "alert",
-		style: {
-			...x,
-			color: o.labelRed
-		}
-	}, _.text), /* @__PURE__ */ C.createElement("p", { style: {
-		...x,
-		color: o.textMuted
-	} }, "Your albums open as folders. Photos are downloaded from the server only when you open them in Develop or export them, then kept on this computer. Ratings and edits stay in Safelight; nothing on the server is changed."), h && /* @__PURE__ */ C.createElement(te, null));
+		tone: "danger"
+	}, _.text), h && /* @__PURE__ */ C.createElement(te, null));
 }
 //#endregion
 //#region src/index.tsx
 function re(t) {
 	T(t), t.registerSettings({
+		title: "Immich Web Folders",
 		component: ne,
 		fields: [],
 		keywords: [

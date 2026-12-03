@@ -8,11 +8,13 @@
 // kept originals' count and bytes (`kept`), and the open project is whatever
 // `openSource` says, its active photo `activePhoto`. Confirmation dialogues
 // are kept in `confirms` and answered with `confirm`. The UI kit's controls are
-// plain elements that keep their props' behaviour.
+// plain elements that keep their props' behaviour; Text and CanvasNotice mark
+// themselves with data attributes so a test can tell core drew them.
 
 import * as React from "react";
 import type {
   ButtonProps,
+  CanvasNoticeProps,
   CatalogPhoto,
   ConfirmDialogOptions,
   LibrarySourceContribution,
@@ -24,7 +26,7 @@ import type {
   SlotContribution,
   StackProps,
   TextInputProps,
-  UITokens,
+  TextProps,
 } from "../../src/safelight";
 
 type Fields = SafelightAPI["preferences"]["fields"];
@@ -40,7 +42,8 @@ type FakeMembers = Pick<
     "registerSource" | "unregisterSource" | "useOpenSource" | "keptOriginals" | "clearKeptOriginals"
   >;
   catalog: Pick<SafelightAPI["catalog"], "useActivePhoto">;
-  ui: Pick<SafelightAPI["ui"], "Button" | "TextInput" | "Select" | "Stack" | "Row" | "tokens" | "confirmDialog">;
+  ui: Pick<SafelightAPI["ui"], "Button" | "TextInput" | "Select" | "Stack" | "Row" | "Text" | "confirmDialog">;
+  components: Pick<SafelightAPI["components"], "CanvasNotice">;
   preferences: { fields: Pick<Fields, "Field"> };
   stores: { useProjectStore: { getState(): { closeProject(): void } } };
 };
@@ -78,8 +81,6 @@ export interface Rig {
 
 const origin = (url: string) => new URL(url).origin;
 
-const TOKENS = new Proxy({} as UITokens, { get: (_t, key) => `var(--${String(key)})` });
-
 export function fakeApi(
   fetch: (url: string, init?: NetworkRequestInit) => Promise<Response>,
   initial: Record<string, unknown> = {},
@@ -113,6 +114,18 @@ export function fakeApi(
     );
   const Stack = ({ children }: StackProps) => React.createElement("div", null, children);
   const Row = ({ children }: RowProps) => React.createElement("div", null, children);
+  const Text = ({ tone, size, role, title, children }: TextProps) =>
+    React.createElement("p", { role, title, "data-text-tone": tone ?? "primary", "data-text-size": size ?? "sm" }, children);
+  const CanvasNotice = ({ children, actions, onDismiss, role }: CanvasNoticeProps) =>
+    React.createElement(
+      "div",
+      { role: role ?? "status", "data-canvas-notice": "" },
+      children,
+      (actions ?? []).map((a) =>
+        React.createElement("button", { key: a.label, type: "button", title: a.title, onClick: () => a.run() }, a.label),
+      ),
+      onDismiss && React.createElement("button", { type: "button", "aria-label": "Dismiss", onClick: () => onDismiss() }, "×"),
+    );
   const Field: Fields["Field"] = ({ label, hint, children }) =>
     React.createElement("label", { title: hint }, React.createElement("span", null, label), children);
 
@@ -200,12 +213,13 @@ export function fakeApi(
       Select,
       Stack,
       Row,
-      tokens: TOKENS,
+      Text,
       confirmDialog: async (options) => {
         state.confirms.push(options);
         return state.confirm;
       },
     },
+    components: { CanvasNotice },
     preferences: { fields: { Field } },
     stores: {
       useProjectStore: {
@@ -238,7 +252,7 @@ function strict<T extends object>(target: T, path: string): T {
       const value: unknown = Reflect.get(obj, key, receiver);
       const isPlainObject =
         typeof value === "object" && value !== null && Object.getPrototypeOf(value) === Object.prototype;
-      return isPlainObject && key !== "react" && key !== "tokens" ? strict(value, `${path}.${key}`) : value;
+      return isPlainObject && key !== "react" ? strict(value, `${path}.${key}`) : value;
     },
   });
 }

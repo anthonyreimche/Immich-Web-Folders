@@ -55,7 +55,7 @@ Photos in formats Safelight can't open yet, such as HEIC, show as
 instead of the original, and says so the first time you open each one in
 Develop. Videos aren't shown.
 
-Needs Safelight 3.2.4 or later.
+Needs Safelight 3.2.9 or later.
 
 ## Development
 

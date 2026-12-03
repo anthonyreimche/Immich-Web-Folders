@@ -3,10 +3,8 @@
 // see LICENSE.
 
 // The entry point. Safelight imports dist/index.js (built from this file) and
-// calls activate() once with the API, scoped to this extension. It registers
-// the Preferences section and, while a connection is saved, the Immich library
-// source the Folders panel opens. Nothing reaches the server until Safelight
-// opens the source or the person tests the connection.
+// calls activate() once with the API, scoped to this extension. Nothing reaches
+// the server until Safelight opens the source or the person tests the connection.
 
 import { CONNECTION_KEY, EXTENSION_ID, migrateApiKey } from "./connection";
 import { ORIGINALS_LIMIT_KEY } from "./originals";
@@ -19,6 +17,7 @@ import { syncSource } from "./source";
 export function activate(host: SafelightAPI): void {
   initRuntime(host);
   host.registerSettings({
+    title: "Immich Web Folders",
     component: ImmichSettings,
     fields: [],
     keywords: ["Immich", "API key", "server", "web folders", "albums"],

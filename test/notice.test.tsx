@@ -44,6 +44,15 @@ describe("the rendering notice", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it("wears core's canvas notice, with Got it as its action and no card of its own", () => {
+    const { view } = mount(photo("IMG_0001.HEIC.jpg", "h1"));
+    const notice = screen.getByRole("status");
+    expect(notice.hasAttribute("data-canvas-notice")).toBe(true);
+    expect(screen.getByRole("button", { name: "Got it" }).closest("[data-canvas-notice]")).toBe(notice);
+    expect(screen.queryByRole("button", { name: "Dismiss" })).toBeNull();
+    expect(view.container.querySelector("[style]")).toBeNull();
+  });
+
   it("is told once per photo: dismissed, it stays away for that photo", () => {
     const { rig, view } = mount(photo("IMG_0001.HEIC.jpg", "h1"));
     act(() => fireEvent.click(screen.getByRole("button", { name: "Got it" })));

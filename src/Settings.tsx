@@ -45,7 +45,7 @@ function usageText({ count, bytes }: { count: number; bytes: number }): string {
  *  Reads only this computer's disk. */
 function DownloadedOriginals() {
   const { Field } = api.preferences.fields;
-  const { Button, Select, Stack, tokens } = api.ui;
+  const { Button, Select, Stack, Text } = api.ui;
   const [limit, setLimit] = React.useState(() => savedLimitGB(api.settings));
   const [usage, setUsage] = React.useState<{ count: number; bytes: number } | null>(null);
   const [cleared, setCleared] = React.useState<string | null>(null);
@@ -96,7 +96,6 @@ function DownloadedOriginals() {
   const options = LIMIT_CHOICES.map((gb) =>
     gb === null ? { value: "none", label: "No limit" } : { value: String(gb), label: `${gb} GB` },
   );
-  const note = { margin: 0, fontSize: 11, lineHeight: 1.45 };
   return (
     <Stack gap={6}>
       <Field
@@ -110,18 +109,16 @@ function DownloadedOriginals() {
           onChange={choose}
         />
       </Field>
-      {usage && (
-        <p style={{ ...note, color: tokens.textSecondary }}>{usageText(usage)}</p>
-      )}
+      {usage && <Text tone="secondary">{usageText(usage)}</Text>}
       <div>
         <Button variant="ghost" onClick={() => void clear()} disabled={busy || !usage || usage.count === 0}>
           Clear downloaded originals
         </Button>
       </div>
       {cleared && (
-        <p role="status" style={{ ...note, color: tokens.textSecondary }}>
+        <Text role="status" tone="secondary">
           {cleared}
-        </p>
+        </Text>
       )}
     </Stack>
   );
@@ -129,7 +126,7 @@ function DownloadedOriginals() {
 
 export function ImmichSettings() {
   const { Field } = api.preferences.fields;
-  const { Button, TextInput, Stack, Row, tokens } = api.ui;
+  const { Button, TextInput, Stack, Row, Text } = api.ui;
   const openSource = api.library.useOpenSource();
   const [server, setServer] = React.useState(() => savedServer(api.settings));
   const [key, setKey] = React.useState("");
@@ -164,13 +161,19 @@ export function ImmichSettings() {
       setStatus({ kind: "error", text: `Safelight wasn't allowed to connect to ${new URL(address).origin}.` });
       return;
     }
+    // A failed test leaves no access behind, except to the saved server, whose
+    // source still reads through it.
+    const fail = async (text: string) => {
+      if (conn?.server !== address) await api.network.revokeAccess(address);
+      setStatus({ kind: "error", text });
+    };
     try {
       const account = await immichClient((url, init) => api.network.fetch(url, init), { server: address, apiKey }).checkConnection();
       const next: SavedConnection = { server: address, apiKey, userId: account.userId, userName: account.userName };
       try {
         await saveConnection(api, next);
       } catch {
-        setStatus({ kind: "error", text: "This computer has no keychain to keep the API key in, so Safelight can't connect." });
+        await fail("This computer has no keychain to keep the API key in, so Safelight can't connect.");
         return;
       }
       await syncSource(api);
@@ -179,8 +182,7 @@ export function ImmichSettings() {
       setKey("");
       setStatus({ kind: "ok", text: accountText(account) });
     } catch (error) {
-      const text = error instanceof ImmichError ? error.message : "Something went wrong testing the connection.";
-      setStatus({ kind: "error", text });
+      await fail(error instanceof ImmichError ? error.message : "Something went wrong testing the connection.");
     }
   };
 
@@ -197,10 +199,12 @@ export function ImmichSettings() {
     });
   };
 
-  const note = { margin: 0, fontSize: 11, lineHeight: 1.45 };
   return (
     <Stack gap={8}>
-      <Field label="Server address" hint="The address you open Immich at, such as http://192.168.1.20:2283.">
+      <Field
+        label="Server address"
+        hint="The address you open Immich at, such as http://192.168.1.20:2283. Your albums open as folders; nothing on the server is changed."
+      >
         <TextInput
           aria-label="Server address"
           value={server}
@@ -233,20 +237,15 @@ export function ImmichSettings() {
         )}
       </Row>
       {status.kind === "ok" && (
-        <p role="status" style={{ ...note, color: tokens.textSecondary }}>
+        <Text role="status" tone="secondary">
           {status.text}
-        </p>
+        </Text>
       )}
       {status.kind === "error" && (
-        <p role="alert" style={{ ...note, color: tokens.labelRed }}>
+        <Text role="alert" tone="danger">
           {status.text}
-        </p>
+        </Text>
       )}
-      <p style={{ ...note, color: tokens.textMuted }}>
-        Your albums open as folders. Photos are downloaded from the server only when you open
-        them in Develop or export them, then kept on this computer. Ratings and edits stay in
-        Safelight; nothing on the server is changed.
-      </p>
       {conn && <DownloadedOriginals />}
     </Stack>
   );

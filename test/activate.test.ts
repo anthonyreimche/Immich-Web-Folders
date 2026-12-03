@@ -22,6 +22,12 @@ describe("activate", () => {
     expect(rig.settingsContributions[0].keywords).toEqual(expect.arrayContaining(["Immich", "API key"]));
   });
 
+  it("titles its Preferences section with the manifest's name, not its id", () => {
+    const rig = fakeApi(vi.fn());
+    activate(rig.api);
+    expect(rig.settingsContributions[0].title).toBe(manifest.name);
+  });
+
   it("registers no source until a connection is saved", () => {
     const rig = fakeApi(vi.fn());
     activate(rig.api);
