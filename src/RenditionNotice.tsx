@@ -27,6 +27,7 @@ export function RenditionNotice() {
   const open = api.library.useOpenSource();
   const photo = api.catalog.useActivePhoto();
   const [seen, setSeen] = React.useState(() => new Set(seenList()));
+  const t = api.i18n.useT();
 
   const key = photo?.sourceKey;
   const rendition = open?.id === SOURCE_ID && photo ? renderedFrom(photo.filename) : null;
@@ -39,9 +40,11 @@ export function RenditionNotice() {
   };
 
   return (
-    <CanvasNotice actions={[{ label: "Got it", run: dismiss }]}>
-      You're editing Immich's rendering of {rendition.original}, not the original file: Safelight can't open{" "}
-      {rendition.format} files yet. Edits and exports start from this JPEG.
+    <CanvasNotice actions={[{ label: t("Got it"), run: dismiss }]}>
+      {t(
+        "You're editing Immich's rendering of {original}, not the original file: Safelight can't open {format} files yet. Edits and exports start from this JPEG.",
+        { original: rendition.original, format: rendition.format },
+      )}
     </CanvasNotice>
   );
 }

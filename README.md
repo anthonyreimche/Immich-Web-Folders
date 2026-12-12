@@ -55,7 +55,15 @@ Photos in formats Safelight can't open yet, such as HEIC, show as
 instead of the original, and says so the first time you open each one in
 Develop. Videos aren't shown.
 
-Needs Safelight 3.2.9 or later.
+Needs Safelight 3.2.11 or later.
+
+## Languages
+
+From 1.2.0, on Safelight 3.2.11 or newer, the Preferences section, the notice
+over Develop and the messages from the server follow Safelight's language:
+English, French, German, Simplified Chinese and Traditional Chinese. The
+translations are in `locales/`, keyed by the English text. Album and photo
+names stay as Immich has them.
 
 ## Development
 

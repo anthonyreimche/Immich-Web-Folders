@@ -1,0 +1,60 @@
+{
+  "Immich Web Folders": "Dossiers web Immich",
+  "Connected as {name} at {server}.": "Connecté en tant que {name} à {server}.",
+  "Connected as your Immich account at {server}.": "Connecté avec votre compte Immich à {server}.",
+  "Connected as {name} to Immich {version}: {count} albums. Open “Immich” in the Folders panel to see them.": {
+    "one": "Connecté en tant que {name} à Immich {version} : {count} album. Ouvrez « Immich » dans le panneau Dossiers pour le voir.",
+    "other": "Connecté en tant que {name} à Immich {version} : {count} albums. Ouvrez « Immich » dans le panneau Dossiers pour les voir."
+  },
+  "No originals are downloaded yet.": "Aucun original n'a encore été téléchargé.",
+  "{count} originals take {size} on this computer.": {
+    "one": "{count} original occupe {size} sur cet ordinateur.",
+    "other": "{count} originaux occupent {size} sur cet ordinateur."
+  },
+  "{count} bytes": {
+    "one": "{count} octet",
+    "other": "{count} octets"
+  },
+  "Clear downloaded originals?": "Effacer les originaux téléchargés ?",
+  "Safelight removes the {count} originals it downloaded from Immich ({size}). Your ratings and edits stay. Each downloads again the next time you open or export its photo.": {
+    "one": "Safelight supprime {count} original téléchargé depuis Immich ({size}). Vos notes et retouches sont conservées. Il sera de nouveau téléchargé la prochaine fois que vous ouvrirez ou exporterez sa photo.",
+    "other": "Safelight supprime les {count} originaux téléchargés depuis Immich ({size}). Vos notes et retouches sont conservées. Chacun sera de nouveau téléchargé la prochaine fois que vous ouvrirez ou exporterez sa photo."
+  },
+  "Clear": "Effacer",
+  "Cleared {count} originals.": {
+    "one": "{count} original effacé.",
+    "other": "{count} originaux effacés."
+  },
+  "{count} in use (open in Develop or being exported) were kept.": {
+    "one": "{count} en cours d'utilisation (ouvert dans Développement ou en cours d'exportation) a été conservé.",
+    "other": "{count} en cours d'utilisation (ouverts dans Développement ou en cours d'exportation) ont été conservés."
+  },
+  "The downloaded originals couldn't be cleared.": "Impossible d'effacer les originaux téléchargés.",
+  "No limit": "Aucune limite",
+  "Downloaded originals": "Originaux téléchargés",
+  "The originals of photos you open or export are kept on this computer, up to this much space. Past it, the ones used longest ago are removed and download again when needed.": "Les originaux des photos que vous ouvrez ou exportez sont conservés sur cet ordinateur, dans la limite de cet espace. Au-delà, ceux utilisés il y a le plus longtemps sont supprimés et téléchargés de nouveau au besoin.",
+  "Clear downloaded originals": "Effacer les originaux téléchargés",
+  "Enter the server's address, such as {example}.": "Saisissez l'adresse du serveur, par exemple {example}.",
+  "Enter an API key. Create one in Immich under Account Settings ▸ API Keys.": "Saisissez une clé API. Créez-en une dans Immich, sous Paramètres du compte ▸ Clés API.",
+  "Safelight wasn't allowed to connect to {address}.": "Safelight n'a pas été autorisé à se connecter à {address}.",
+  "This computer has no keychain to keep the API key in, so Safelight can't connect.": "Cet ordinateur n'a pas de trousseau où conserver la clé API, Safelight ne peut donc pas se connecter.",
+  "Something went wrong testing the connection.": "Un problème est survenu lors du test de la connexion.",
+  "Disconnected. Ratings and edits you made in Safelight are kept for when you connect again.": "Déconnecté. Les notes et retouches faites dans Safelight sont conservées pour votre prochaine connexion.",
+  "Server address": "Adresse du serveur",
+  "The address you open Immich at, such as {example}. Your albums open as folders; nothing on the server is changed.": "L'adresse à laquelle vous ouvrez Immich, par exemple {example}. Vos albums s'ouvrent comme des dossiers ; rien n'est modifié sur le serveur.",
+  "API key": "Clé API",
+  "Create one in Immich under Account Settings ▸ API Keys, with user.read, album.read, asset.read, asset.view and asset.download. Safelight keeps it on this computer.": "Créez-en une dans Immich, sous Paramètres du compte ▸ Clés API, avec user.read, album.read, asset.read, asset.view et asset.download. Safelight la conserve sur cet ordinateur.",
+  "Saved": "Enregistrée",
+  "Testing…": "Test en cours…",
+  "Test connection": "Tester la connexion",
+  "Disconnect": "Se déconnecter",
+  "Got it": "Compris",
+  "You're editing Immich's rendering of {original}, not the original file: Safelight can't open {format} files yet. Edits and exports start from this JPEG.": "Vous retouchez le rendu d'Immich de {original}, pas le fichier original : Safelight ne peut pas encore ouvrir les fichiers {format}. Les retouches et les exportations partent de ce JPEG.",
+  "Stopped.": "Arrêté.",
+  "The server at {server} didn't answer in time.": "Le serveur {server} n'a pas répondu à temps.",
+  "Couldn't reach the server at {server} ({reason}). Check the address and that the server is running.": "Impossible de joindre le serveur {server} ({reason}). Vérifiez l'adresse et que le serveur est en marche.",
+  "Immich refused the API key. Check it, or create a new one.": "Immich a refusé la clé API. Vérifiez-la ou créez-en une nouvelle.",
+  "The API key is missing a permission Safelight needs: user.read, album.read, asset.read, asset.view and asset.download.": "Il manque à la clé API une autorisation dont Safelight a besoin : user.read, album.read, asset.read, asset.view et asset.download.",
+  "The server answered with an error ({status}).": "Le serveur a répondu par une erreur ({status}).",
+  "That address answered, but not as an Immich server. Check the address and port (Immich uses 2283 unless set otherwise).": "Cette adresse a répondu, mais pas comme un serveur Immich. Vérifiez l'adresse et le port (Immich utilise 2283, sauf réglage contraire)."
+}

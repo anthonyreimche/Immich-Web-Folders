@@ -13,6 +13,7 @@
 // anywhere but the request header.
 
 import { renditionName } from "./formats";
+import { inEnglish, type Translate, type Values } from "./i18n";
 import type { ExifData, LibrarySourceItem, NetworkRequestInit } from "./safelight";
 
 export type Fetcher = (url: string, init?: NetworkRequestInit) => Promise<Response>;
@@ -69,13 +70,22 @@ interface ImmichExif {
   fileSizeInByte?: number | null;
 }
 
-/** Something the person can act on, in their words. */
+/** Something the person can act on, in their words: `key` is the English
+ *  message, the key of its translations, filled from `values`. */
 export class ImmichError extends Error {
-  readonly status: number | undefined;
-  constructor(message: string, status?: number) {
-    super(message);
+  constructor(
+    readonly key: string,
+    readonly values?: Values,
+    readonly status?: number,
+    t: Translate = inEnglish,
+  ) {
+    super(t(key, values));
     this.name = "ImmichError";
-    this.status = status;
+  }
+
+  /** This error, its message in the language `t` speaks. */
+  in(t: Translate): ImmichError {
+    return new ImmichError(this.key, this.values, this.status, t);
   }
 }
 
@@ -120,19 +130,23 @@ function failureOf(error: unknown, server: string): ImmichError {
   if (error instanceof ImmichError) return error;
   if (error instanceof DOMException && error.name === "AbortError") return new ImmichError("Stopped.");
   if (error instanceof DOMException && error.name === "TimeoutError")
-    return new ImmichError(`The server at ${server} didn't answer in time.`);
-  const why = error instanceof Error ? error.message : String(error);
-  return new ImmichError(`Couldn't reach the server at ${server} (${why}). Check the address and that the server is running.`);
+    return new ImmichError("The server at {server} didn't answer in time.", { server });
+  const reason = error instanceof Error ? error.message : String(error);
+  return new ImmichError("Couldn't reach the server at {server} ({reason}). Check the address and that the server is running.", {
+    server,
+    reason,
+  });
 }
 
 function statusError(status: number): ImmichError {
-  if (status === 401) return new ImmichError("Immich refused the API key. Check it, or create a new one.", status);
+  if (status === 401) return new ImmichError("Immich refused the API key. Check it, or create a new one.", undefined, status);
   if (status === 403)
     return new ImmichError(
       "The API key is missing a permission Safelight needs: user.read, album.read, asset.read, asset.view and asset.download.",
+      undefined,
       status,
     );
-  return new ImmichError(`The server answered with an error (${status}).`, status);
+  return new ImmichError("The server answered with an error ({status}).", { status }, status);
 }
 
 const notImmich = () =>

@@ -12,6 +12,8 @@
 // themselves with data attributes so a test can tell core drew them.
 
 import * as React from "react";
+import en from "../../locales/en.json";
+import { formatMessage, type Message, type Translate } from "../../src/i18n";
 import type {
   ButtonProps,
   CanvasNoticeProps,
@@ -34,7 +36,7 @@ type Fields = SafelightAPI["preferences"]["fields"];
 /** The members of SafelightAPI this fake implements, typed against the real thing. */
 type FakeMembers = Pick<
   SafelightAPI,
-  "version" | "extensionId" | "react" | "registerSettings" | "registerSlot" | "settings" | "secrets"
+  "version" | "extensionId" | "react" | "registerSettings" | "registerSlot" | "settings" | "secrets" | "i18n"
 > & {
   network: Pick<SafelightAPI["network"], "requestAccess" | "hasAccess" | "revokeAccess" | "fetch">;
   library: Pick<
@@ -77,6 +79,8 @@ export interface Rig {
   /** Every confirmation dialogue shown, and what the next ones answer. */
   confirms: ConfirmDialogOptions[];
   confirm: boolean;
+  /** Every key the extension asked api.i18n for, in any language. */
+  askedKeys: Set<string>;
 }
 
 const origin = (url: string) => new URL(url).origin;
@@ -85,7 +89,16 @@ export function fakeApi(
   fetch: (url: string, init?: NetworkRequestInit) => Promise<Response>,
   initial: Record<string, unknown> = {},
   kept: Record<string, string> = {},
+  {
+    language = "en",
+    messages = language === "en" ? en : {},
+  }: { language?: string; messages?: Readonly<Record<string, Message>> } = {},
 ): Rig {
+  const askedKeys = new Set<string>();
+  const t: Translate = (key, values) => {
+    askedKeys.add(key);
+    return formatMessage(messages[key] ?? key, values, language);
+  };
   const settings = new Map(Object.entries(initial));
   const secrets = new Map(Object.entries(kept));
   const listeners = new Set<(key: string, value: unknown) => void>();
@@ -141,6 +154,7 @@ export function fakeApi(
     confirms: [] as ConfirmDialogOptions[],
     confirm: true,
     keychain: true,
+    askedKeys,
   };
   const ownSource = (id: string) => {
     if (registered?.id !== id) throw new Error(`“${id}” isn't a source this extension registered`);
@@ -162,6 +176,13 @@ export function fakeApi(
         listeners.add(cb);
         return () => void listeners.delete(cb);
       },
+    },
+    i18n: {
+      t,
+      useT: () => t,
+      language: () => language,
+      useLanguage: () => language,
+      onChange: () => () => {},
     },
     secrets: {
       available: async () => state.keychain,

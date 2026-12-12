@@ -17,6 +17,7 @@ import {
   savedServer,
   type SavedConnection,
 } from "./connection";
+import type { Translate } from "./i18n";
 import { ImmichError, immichClient, normalizeServer, type Account } from "./immich";
 import { LIMIT_CHOICES, ORIGINALS_LIMIT_KEY, savedLimitGB, sizeText } from "./originals";
 import { React, api } from "./rt";
@@ -24,21 +25,21 @@ import { syncSource } from "./source";
 
 type Status = { kind: "idle" } | { kind: "busy" } | { kind: "ok"; text: string } | { kind: "error"; text: string };
 
-const connectedText = (c: SavedConnection) => `Connected as ${c.userName || "your Immich account"} at ${c.server}.`;
+const connectedText = (c: SavedConnection, t: Translate) =>
+  c.userName
+    ? t("Connected as {name} at {server}.", { name: c.userName, server: c.server })
+    : t("Connected as your Immich account at {server}.", { server: c.server });
 
-function accountText(account: Account): string {
-  const albums = `${account.albumCount} album${account.albumCount === 1 ? "" : "s"}`;
-  return (
-    `Connected as ${account.userName} to Immich ${account.version}: ${albums}. ` +
-    `Open “Immich” in the Folders panel to see them.`
-  );
-}
+const accountText = (account: Account, t: Translate) =>
+  t("Connected as {name} to Immich {version}: {count} albums. Open “Immich” in the Folders panel to see them.", {
+    name: account.userName,
+    version: account.version,
+    count: account.albumCount,
+  });
 
-const originalsText = (n: number) => `${n} original${n === 1 ? "" : "s"}`;
-
-function usageText({ count, bytes }: { count: number; bytes: number }): string {
-  if (count === 0) return "No originals are downloaded yet.";
-  return `${originalsText(count)} ${count === 1 ? "takes" : "take"} ${sizeText(bytes)} on this computer.`;
+function usageText({ count, bytes }: { count: number; bytes: number }, t: Translate): string {
+  if (count === 0) return t("No originals are downloaded yet.");
+  return t("{count} originals take {size} on this computer.", { count, size: sizeText(bytes, t) });
 }
 
 /** The space downloaded originals may take, the space they take now, and Clear.
@@ -50,6 +51,7 @@ function DownloadedOriginals() {
   const [usage, setUsage] = React.useState<{ count: number; bytes: number } | null>(null);
   const [cleared, setCleared] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
+  const t = api.i18n.useT();
 
   const refresh = React.useCallback(async () => {
     setUsage(await api.library.keptOriginals(SOURCE_ID).catch(() => null));
@@ -70,23 +72,24 @@ function DownloadedOriginals() {
   const clear = async () => {
     const shown = usage ?? { count: 0, bytes: 0 };
     const ok = await api.ui.confirmDialog({
-      title: "Clear downloaded originals?",
-      message:
-        `Safelight removes the ${originalsText(shown.count)} it downloaded from Immich (${sizeText(shown.bytes)}). ` +
-        "Your ratings and edits stay. Each downloads again the next time you open or export its photo.",
-      confirmLabel: "Clear",
+      title: t("Clear downloaded originals?"),
+      message: t(
+        "Safelight removes the {count} originals it downloaded from Immich ({size}). Your ratings and edits stay. Each downloads again the next time you open or export its photo.",
+        { count: shown.count, size: sizeText(shown.bytes, t) },
+      ),
+      confirmLabel: t("Clear"),
       variant: "danger",
     });
     if (!ok) return;
     setBusy(true);
     try {
       const { removed, kept } = await api.library.clearKeptOriginals(SOURCE_ID);
+      const done = t("Cleared {count} originals.", { count: removed });
       setCleared(
-        `Cleared ${originalsText(removed)}.` +
-          (kept ? ` ${kept} in use (open in Develop or being exported) ${kept === 1 ? "was" : "were"} kept.` : ""),
+        kept ? `${done} ${t("{count} in use (open in Develop or being exported) were kept.", { count: kept })}` : done,
       );
     } catch {
-      setCleared("The downloaded originals couldn't be cleared.");
+      setCleared(t("The downloaded originals couldn't be cleared."));
     } finally {
       setBusy(false);
       await refresh();
@@ -94,25 +97,27 @@ function DownloadedOriginals() {
   };
 
   const options = LIMIT_CHOICES.map((gb) =>
-    gb === null ? { value: "none", label: "No limit" } : { value: String(gb), label: `${gb} GB` },
+    gb === null ? { value: "none", label: t("No limit") } : { value: String(gb), label: `${gb} GB` },
   );
   return (
     <Stack gap={6}>
       <Field
-        label="Downloaded originals"
-        hint="The originals of photos you open or export are kept on this computer, up to this much space. Past it, the ones used longest ago are removed and download again when needed."
+        label={t("Downloaded originals")}
+        hint={t(
+          "The originals of photos you open or export are kept on this computer, up to this much space. Past it, the ones used longest ago are removed and download again when needed.",
+        )}
       >
         <Select
-          ariaLabel="Downloaded originals"
+          ariaLabel={t("Downloaded originals")}
           value={limit === null ? "none" : String(limit)}
           options={options}
           onChange={choose}
         />
       </Field>
-      {usage && <Text tone="secondary">{usageText(usage)}</Text>}
+      {usage && <Text tone="secondary">{usageText(usage, t)}</Text>}
       <div>
         <Button variant="ghost" onClick={() => void clear()} disabled={busy || !usage || usage.count === 0}>
-          Clear downloaded originals
+          {t("Clear downloaded originals")}
         </Button>
       </div>
       {cleared && (
@@ -132,13 +137,14 @@ export function ImmichSettings() {
   const [key, setKey] = React.useState("");
   const [conn, setConn] = React.useState<SavedConnection | null>(null);
   const [status, setStatus] = React.useState<Status>({ kind: "idle" });
+  const t = api.i18n.useT();
 
   React.useEffect(() => {
     let current = true;
     void savedConnection(api).then((saved) => {
       if (!current || !saved) return;
       setConn(saved);
-      setStatus({ kind: "ok", text: connectedText(saved) });
+      setStatus({ kind: "ok", text: connectedText(saved, t) });
     });
     return () => {
       current = false;
@@ -148,17 +154,17 @@ export function ImmichSettings() {
   const testConnection = async () => {
     const address = normalizeServer(server);
     if (!address) {
-      setStatus({ kind: "error", text: "Enter the server's address, such as http://192.168.1.20:2283." });
+      setStatus({ kind: "error", text: t("Enter the server's address, such as {example}.", { example: "http://192.168.1.20:2283" }) });
       return;
     }
     const apiKey = key.trim() || (conn?.server === address ? conn.apiKey : "");
     if (!apiKey) {
-      setStatus({ kind: "error", text: "Enter an API key. Create one in Immich under Account Settings ▸ API Keys." });
+      setStatus({ kind: "error", text: t("Enter an API key. Create one in Immich under Account Settings ▸ API Keys.") });
       return;
     }
     setStatus({ kind: "busy" });
     if (!(await api.network.requestAccess(address))) {
-      setStatus({ kind: "error", text: `Safelight wasn't allowed to connect to ${new URL(address).origin}.` });
+      setStatus({ kind: "error", text: t("Safelight wasn't allowed to connect to {address}.", { address: new URL(address).origin }) });
       return;
     }
     // A failed test leaves no access behind, except to the saved server, whose
@@ -173,16 +179,16 @@ export function ImmichSettings() {
       try {
         await saveConnection(api, next);
       } catch {
-        await fail("This computer has no keychain to keep the API key in, so Safelight can't connect.");
+        await fail(t("This computer has no keychain to keep the API key in, so Safelight can't connect."));
         return;
       }
       await syncSource(api);
       setConn(next);
       setServer(address);
       setKey("");
-      setStatus({ kind: "ok", text: accountText(account) });
+      setStatus({ kind: "ok", text: accountText(account, t) });
     } catch (error) {
-      await fail(error instanceof ImmichError ? error.message : "Something went wrong testing the connection.");
+      await fail(error instanceof ImmichError ? error.in(t).message : t("Something went wrong testing the connection."));
     }
   };
 
@@ -195,18 +201,21 @@ export function ImmichSettings() {
     if (left) await api.network.revokeAccess(left.server);
     setStatus({
       kind: "ok",
-      text: "Disconnected. Ratings and edits you made in Safelight are kept for when you connect again.",
+      text: t("Disconnected. Ratings and edits you made in Safelight are kept for when you connect again."),
     });
   };
 
   return (
     <Stack gap={8}>
       <Field
-        label="Server address"
-        hint="The address you open Immich at, such as http://192.168.1.20:2283. Your albums open as folders; nothing on the server is changed."
+        label={t("Server address")}
+        hint={t(
+          "The address you open Immich at, such as {example}. Your albums open as folders; nothing on the server is changed.",
+          { example: "http://192.168.1.20:2283" },
+        )}
       >
         <TextInput
-          aria-label="Server address"
+          aria-label={t("Server address")}
           value={server}
           placeholder="http://192.168.1.20:2283"
           spellCheck={false}
@@ -214,25 +223,27 @@ export function ImmichSettings() {
         />
       </Field>
       <Field
-        label="API key"
-        hint="Create one in Immich under Account Settings ▸ API Keys, with user.read, album.read, asset.read, asset.view and asset.download. Safelight keeps it on this computer."
+        label={t("API key")}
+        hint={t(
+          "Create one in Immich under Account Settings ▸ API Keys, with user.read, album.read, asset.read, asset.view and asset.download. Safelight keeps it on this computer.",
+        )}
       >
         <TextInput
-          aria-label="API key"
+          aria-label={t("API key")}
           type="password"
           autoComplete="off"
           value={key}
-          placeholder={conn ? "Saved" : ""}
+          placeholder={conn ? t("Saved") : ""}
           onChange={setKey}
         />
       </Field>
       <Row gap={6}>
         <Button onClick={() => void testConnection()} disabled={status.kind === "busy"}>
-          {status.kind === "busy" ? "Testing…" : "Test connection"}
+          {status.kind === "busy" ? t("Testing…") : t("Test connection")}
         </Button>
         {conn && (
           <Button variant="ghost" onClick={() => void disconnect()} disabled={status.kind === "busy"}>
-            Disconnect
+            {t("Disconnect")}
           </Button>
         )}
       </Row>

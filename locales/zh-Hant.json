@@ -1,0 +1,54 @@
+{
+  "Immich Web Folders": "Immich 網路資料夾",
+  "Connected as {name} at {server}.": "已以 {name} 身分連線到 {server}。",
+  "Connected as your Immich account at {server}.": "已使用你的 Immich 帳戶連線到 {server}。",
+  "Connected as {name} to Immich {version}: {count} albums. Open “Immich” in the Folders panel to see them.": {
+    "other": "已以 {name} 身分連線到 Immich {version}：{count} 個相簿。在「資料夾」面板中開啟「Immich」即可查看。"
+  },
+  "No originals are downloaded yet.": "尚未下載任何原始檔案。",
+  "{count} originals take {size} on this computer.": {
+    "other": "{count} 個原始檔案在這台電腦上佔用 {size}。"
+  },
+  "{count} bytes": {
+    "other": "{count} 位元組"
+  },
+  "Clear downloaded originals?": "要清除已下載的原始檔案嗎？",
+  "Safelight removes the {count} originals it downloaded from Immich ({size}). Your ratings and edits stay. Each downloads again the next time you open or export its photo.": {
+    "other": "Safelight 將移除從 Immich 下載的 {count} 個原始檔案（{size}）。你的星等和編輯會保留。下次開啟或匯出相應相片時會重新下載。"
+  },
+  "Clear": "清除",
+  "Cleared {count} originals.": {
+    "other": "已清除 {count} 個原始檔案。"
+  },
+  "{count} in use (open in Develop or being exported) were kept.": {
+    "other": "{count} 個正在使用（在沖印中開啟或正在匯出）的已保留。"
+  },
+  "The downloaded originals couldn't be cleared.": "無法清除已下載的原始檔案。",
+  "No limit": "無限制",
+  "Downloaded originals": "已下載的原始檔案",
+  "The originals of photos you open or export are kept on this computer, up to this much space. Past it, the ones used longest ago are removed and download again when needed.": "你開啟或匯出的相片的原始檔案會保存在這台電腦上，最多佔用這麼多空間。超出後，最久未用的會被移除，需要時再重新下載。",
+  "Clear downloaded originals": "清除已下載的原始檔案",
+  "Enter the server's address, such as {example}.": "請輸入伺服器位址，例如 {example}。",
+  "Enter an API key. Create one in Immich under Account Settings ▸ API Keys.": "請輸入 API 金鑰。可在 Immich 的「帳戶設定 ▸ API 金鑰」中建立。",
+  "Safelight wasn't allowed to connect to {address}.": "Safelight 未獲准連線到 {address}。",
+  "This computer has no keychain to keep the API key in, so Safelight can't connect.": "這台電腦沒有可保存 API 金鑰的鑰匙圈，因此 Safelight 無法連線。",
+  "Something went wrong testing the connection.": "測試連線時發生錯誤。",
+  "Disconnected. Ratings and edits you made in Safelight are kept for when you connect again.": "已中斷連線。你在 Safelight 中的星等和編輯會保留，供下次連線時使用。",
+  "Server address": "伺服器位址",
+  "The address you open Immich at, such as {example}. Your albums open as folders; nothing on the server is changed.": "你開啟 Immich 時使用的位址，例如 {example}。你的相簿會以資料夾形式開啟；伺服器上的內容不會被變更。",
+  "API key": "API 金鑰",
+  "Create one in Immich under Account Settings ▸ API Keys, with user.read, album.read, asset.read, asset.view and asset.download. Safelight keeps it on this computer.": "在 Immich 的「帳戶設定 ▸ API 金鑰」中建立，並授予 user.read、album.read、asset.read、asset.view 和 asset.download。Safelight 會將其保存在這台電腦上。",
+  "Saved": "已儲存",
+  "Testing…": "正在測試…",
+  "Test connection": "測試連線",
+  "Disconnect": "中斷連線",
+  "Got it": "知道了",
+  "You're editing Immich's rendering of {original}, not the original file: Safelight can't open {format} files yet. Edits and exports start from this JPEG.": "你正在編輯 Immich 對 {original} 的算圖，而不是原始檔案：Safelight 暫時無法開啟 {format} 檔案。編輯和匯出都以此 JPEG 為基礎。",
+  "Stopped.": "已停止。",
+  "The server at {server} didn't answer in time.": "{server} 上的伺服器未及時回應。",
+  "Couldn't reach the server at {server} ({reason}). Check the address and that the server is running.": "無法連線到 {server} 上的伺服器（{reason}）。請檢查位址以及伺服器是否正在執行。",
+  "Immich refused the API key. Check it, or create a new one.": "Immich 拒絕了此 API 金鑰。請檢查它，或建立一個新的。",
+  "The API key is missing a permission Safelight needs: user.read, album.read, asset.read, asset.view and asset.download.": "此 API 金鑰缺少 Safelight 所需的權限：user.read、album.read、asset.read、asset.view 和 asset.download。",
+  "The server answered with an error ({status}).": "伺服器傳回了錯誤（{status}）。",
+  "That address answered, but not as an Immich server. Check the address and port (Immich uses 2283 unless set otherwise).": "該位址有回應，但不是 Immich 伺服器。請檢查位址和連接埠（除非另行設定，Immich 使用 2283）。"
+}

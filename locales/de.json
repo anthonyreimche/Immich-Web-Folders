@@ -1,0 +1,60 @@
+{
+  "Immich Web Folders": "Immich-Webordner",
+  "Connected as {name} at {server}.": "Verbunden als {name} mit {server}.",
+  "Connected as your Immich account at {server}.": "Mit Ihrem Immich-Konto mit {server} verbunden.",
+  "Connected as {name} to Immich {version}: {count} albums. Open “Immich” in the Folders panel to see them.": {
+    "one": "Als {name} mit Immich {version} verbunden: {count} Album. Öffnen Sie „Immich“ im Bedienfeld Ordner, um es zu sehen.",
+    "other": "Als {name} mit Immich {version} verbunden: {count} Alben. Öffnen Sie „Immich“ im Bedienfeld Ordner, um sie zu sehen."
+  },
+  "No originals are downloaded yet.": "Es wurden noch keine Originale heruntergeladen.",
+  "{count} originals take {size} on this computer.": {
+    "one": "{count} Original belegt {size} auf diesem Computer.",
+    "other": "{count} Originale belegen {size} auf diesem Computer."
+  },
+  "{count} bytes": {
+    "one": "{count} Byte",
+    "other": "{count} Byte"
+  },
+  "Clear downloaded originals?": "Heruntergeladene Originale löschen?",
+  "Safelight removes the {count} originals it downloaded from Immich ({size}). Your ratings and edits stay. Each downloads again the next time you open or export its photo.": {
+    "one": "Safelight entfernt {count} Original, das es von Immich heruntergeladen hat ({size}). Ihre Bewertungen und Bearbeitungen bleiben erhalten. Es wird erneut heruntergeladen, wenn Sie sein Foto das nächste Mal öffnen oder exportieren.",
+    "other": "Safelight entfernt die {count} Originale, die es von Immich heruntergeladen hat ({size}). Ihre Bewertungen und Bearbeitungen bleiben erhalten. Jedes wird erneut heruntergeladen, wenn Sie sein Foto das nächste Mal öffnen oder exportieren."
+  },
+  "Clear": "Löschen",
+  "Cleared {count} originals.": {
+    "one": "{count} Original gelöscht.",
+    "other": "{count} Originale gelöscht."
+  },
+  "{count} in use (open in Develop or being exported) were kept.": {
+    "one": "{count} verwendetes (in Entwickeln geöffnet oder im Export) wurde behalten.",
+    "other": "{count} verwendete (in Entwickeln geöffnet oder im Export) wurden behalten."
+  },
+  "The downloaded originals couldn't be cleared.": "Die heruntergeladenen Originale konnten nicht gelöscht werden.",
+  "No limit": "Keine Begrenzung",
+  "Downloaded originals": "Heruntergeladene Originale",
+  "The originals of photos you open or export are kept on this computer, up to this much space. Past it, the ones used longest ago are removed and download again when needed.": "Die Originale der Fotos, die Sie öffnen oder exportieren, werden bis zu diesem Speicherplatz auf diesem Computer behalten. Darüber hinaus werden die am längsten nicht verwendeten entfernt und bei Bedarf erneut heruntergeladen.",
+  "Clear downloaded originals": "Heruntergeladene Originale löschen",
+  "Enter the server's address, such as {example}.": "Geben Sie die Adresse des Servers ein, z. B. {example}.",
+  "Enter an API key. Create one in Immich under Account Settings ▸ API Keys.": "Geben Sie einen API-Schlüssel ein. Erstellen Sie einen in Immich unter Kontoeinstellungen ▸ API-Schlüssel.",
+  "Safelight wasn't allowed to connect to {address}.": "Safelight durfte keine Verbindung zu {address} herstellen.",
+  "This computer has no keychain to keep the API key in, so Safelight can't connect.": "Dieser Computer hat keinen Schlüsselbund, in dem der API-Schlüssel aufbewahrt werden kann, daher kann Safelight keine Verbindung herstellen.",
+  "Something went wrong testing the connection.": "Beim Testen der Verbindung ist ein Fehler aufgetreten.",
+  "Disconnected. Ratings and edits you made in Safelight are kept for when you connect again.": "Getrennt. Ihre Bewertungen und Bearbeitungen in Safelight bleiben für die nächste Verbindung erhalten.",
+  "Server address": "Serveradresse",
+  "The address you open Immich at, such as {example}. Your albums open as folders; nothing on the server is changed.": "Die Adresse, unter der Sie Immich öffnen, z. B. {example}. Ihre Alben werden als Ordner geöffnet; auf dem Server wird nichts geändert.",
+  "API key": "API-Schlüssel",
+  "Create one in Immich under Account Settings ▸ API Keys, with user.read, album.read, asset.read, asset.view and asset.download. Safelight keeps it on this computer.": "Erstellen Sie einen in Immich unter Kontoeinstellungen ▸ API-Schlüssel, mit user.read, album.read, asset.read, asset.view und asset.download. Safelight bewahrt ihn auf diesem Computer auf.",
+  "Saved": "Gespeichert",
+  "Testing…": "Wird getestet …",
+  "Test connection": "Verbindung testen",
+  "Disconnect": "Trennen",
+  "Got it": "Verstanden",
+  "You're editing Immich's rendering of {original}, not the original file: Safelight can't open {format} files yet. Edits and exports start from this JPEG.": "Sie bearbeiten die Immich-Darstellung von {original}, nicht die Originaldatei: Safelight kann {format}-Dateien noch nicht öffnen. Bearbeitungen und Exporte gehen von diesem JPEG aus.",
+  "Stopped.": "Angehalten.",
+  "The server at {server} didn't answer in time.": "Der Server unter {server} hat nicht rechtzeitig geantwortet.",
+  "Couldn't reach the server at {server} ({reason}). Check the address and that the server is running.": "Der Server unter {server} war nicht erreichbar ({reason}). Prüfen Sie die Adresse und ob der Server läuft.",
+  "Immich refused the API key. Check it, or create a new one.": "Immich hat den API-Schlüssel abgelehnt. Prüfen Sie ihn oder erstellen Sie einen neuen.",
+  "The API key is missing a permission Safelight needs: user.read, album.read, asset.read, asset.view and asset.download.": "Dem API-Schlüssel fehlt eine Berechtigung, die Safelight braucht: user.read, album.read, asset.read, asset.view und asset.download.",
+  "The server answered with an error ({status}).": "Der Server hat mit einem Fehler geantwortet ({status}).",
+  "That address answered, but not as an Immich server. Check the address and port (Immich uses 2283 unless set otherwise).": "Diese Adresse hat geantwortet, aber nicht als Immich-Server. Prüfen Sie Adresse und Port (Immich verwendet 2283, sofern nicht anders eingestellt)."
+}

@@ -1,0 +1,26 @@
+{
+  "Connected as {name} to Immich {version}: {count} albums. Open “Immich” in the Folders panel to see them.": {
+    "one": "Connected as {name} to Immich {version}: {count} album. Open “Immich” in the Folders panel to see them.",
+    "other": "Connected as {name} to Immich {version}: {count} albums. Open “Immich” in the Folders panel to see them."
+  },
+  "{count} originals take {size} on this computer.": {
+    "one": "{count} original takes {size} on this computer.",
+    "other": "{count} originals take {size} on this computer."
+  },
+  "{count} bytes": {
+    "one": "{count} byte",
+    "other": "{count} bytes"
+  },
+  "Safelight removes the {count} originals it downloaded from Immich ({size}). Your ratings and edits stay. Each downloads again the next time you open or export its photo.": {
+    "one": "Safelight removes the {count} original it downloaded from Immich ({size}). Your ratings and edits stay. Each downloads again the next time you open or export its photo.",
+    "other": "Safelight removes the {count} originals it downloaded from Immich ({size}). Your ratings and edits stay. Each downloads again the next time you open or export its photo."
+  },
+  "Cleared {count} originals.": {
+    "one": "Cleared {count} original.",
+    "other": "Cleared {count} originals."
+  },
+  "{count} in use (open in Develop or being exported) were kept.": {
+    "one": "{count} in use (open in Develop or being exported) was kept.",
+    "other": "{count} in use (open in Develop or being exported) were kept."
+  }
+}

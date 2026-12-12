@@ -6,6 +6,7 @@
 // person chose it in the extension's settings. Safelight keeps the originals
 // and removes the ones used longest ago past the limit.
 
+import { inEnglish, type Translate } from "./i18n";
 import type { SafelightAPI } from "./safelight";
 
 export const GB = 1024 ** 3;
@@ -32,8 +33,8 @@ export function originalsLimit(settings: SafelightAPI["settings"]): number | nul
 }
 
 /** A byte count in words: "0 bytes", "820 KB", "3.4 GB". */
-export function sizeText(bytes: number): string {
-  if (bytes < 1024) return `${bytes} ${bytes === 1 ? "byte" : "bytes"}`;
+export function sizeText(bytes: number, t: Translate = inEnglish): string {
+  if (bytes < 1024) return t("{count} bytes", { count: bytes });
   const units = ["KB", "MB", "GB", "TB"];
   let value = bytes / 1024;
   let unit = 0;
